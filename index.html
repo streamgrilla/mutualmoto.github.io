@@ -38,7 +38,12 @@ try{
   /* Las cuentas recordadas no deben mostrar el encabezado de navegación público. */
   html.mm-auth-start #siteHeader {display:none!important}
 </style>
-<title>Servicios en Buenos Aires y Alrededores</title>
+<title>Mutual Moto</title>
+<!-- Favicon vectorial circular: evita que el PNG cuadrado se use como icono de pestaña. -->
+<link rel="icon" type="image/svg+xml" href="./mutualmoto-favicon.svg?v=4" sizes="any">
+<link rel="shortcut icon" type="image/svg+xml" href="./mutualmoto-favicon.svg?v=4">
+<!-- iOS usa su icono de inicio; el navegador aplica su máscara de sistema. -->
+<link rel="apple-touch-icon" href="./mutualmoto.png">
 <link rel="preconnect" href="https://embed.waze.com" crossorigin>
 <link rel="dns-prefetch" href="https://embed.waze.com">
 <link rel="preconnect" href="https://nominatim.openstreetmap.org" crossorigin>
@@ -1533,11 +1538,63 @@ html.mm-public-profile-route body>:not(#mmPublicMotoProfile){display:none!import
   }
 </style>
 
+<style id="mm-brand-and-map-centering-v1">
+  #siteHeader h1{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:.55rem;
+    min-width:0;
+  }
+  #siteHeader h1 .site-brand-icon{
+    display:block;
+    flex:0 0 38px;
+    width:38px;
+    height:38px;
+    aspect-ratio:1 / 1;
+    object-fit:cover;
+    object-position:center;
+    border-radius:50%;
+    overflow:hidden;
+    clip-path:circle(50%);
+    background:#fff;
+    border:2px solid rgba(255,255,255,.9);
+    box-shadow:0 1px 5px rgba(0,0,0,.22);
+  }
+  .mm-map-attribution{
+    position:absolute;
+    left:10px;
+    right:auto;
+    bottom:max(10px,env(safe-area-inset-bottom));
+    z-index:5;
+    display:inline-flex;
+    align-items:center;
+    gap:.3rem;
+    max-width:calc(100% - 20px);
+    padding:.32rem .55rem;
+    border:1px solid rgba(255,255,255,.7);
+    border-radius:8px;
+    background:rgba(255,255,255,.94);
+    color:#34495e;
+    font:600 11px/1.25 'Segoe UI',sans-serif;
+    text-decoration:none;
+    box-shadow:0 1px 5px rgba(0,0,0,.18);
+  }
+  .mm-map-attribution:hover,.mm-map-attribution:focus-visible{
+    background:#fff;
+    text-decoration:underline;
+    outline:2px solid rgba(44,62,80,.25);
+    outline-offset:2px;
+  }
+  @media(max-width:600px){
+    #siteHeader h1 .site-brand-icon{flex-basis:30px;width:30px;height:30px;border-radius:50%;clip-path:circle(50%);object-fit:cover}
+    .mm-map-attribution{left:7px;bottom:max(7px,env(safe-area-inset-bottom));font-size:10px;padding:.28rem .45rem}
+  }
+</style>
+
 <style id="mm-performance-and-mobile-parity-v1">
-  /* El área Waze no necesita ser casi el doble de grande que la pantalla.
-     Un margen del 25% mantiene espacio para el desplazamiento y reduce píxeles compuestos. */
-  .waze-frame{width:150%;height:150%;top:-25%;left:-25%;}
-  html.mm-mobile-performance .waze-frame{width:160%;height:160%;top:-30%;left:-30%;}
+  /* Mantener el margen original de composición del mapa Waze.
+     El zoom se adapta mediante transformaciones, sin cambiar el tamaño base del iframe. */
 
   /* Las ondas infinitas y sombras animadas de muchos marcadores elevan el coste de pintura.
      Los colores/iconos siguen diferenciando los avisos sin animación permanente. */
@@ -1655,9 +1712,6 @@ html.mm-public-profile-route body>:not(#mmPublicMotoProfile){display:none!import
     #mapPage .mobile-menu-overlay{display:block;}
     #mapPage .mobile-menu-overlay.visible{opacity:1;visibility:visible;pointer-events:auto;}
     html.mm-low-power #mapPage #sidebar{transition:none!important;}
-  }
-  @media (max-width:380px) and (pointer:coarse){
-    .waze-frame{width:150%;height:150%;top:-25%;left:-25%;}
   }
   @media (prefers-reduced-motion:reduce){
     html .discount-marker-inner,html .incident-marker-inner,html .chat-marker-emergency,
@@ -1797,7 +1851,7 @@ html.mm-public-profile-route body>:not(#mmPublicMotoProfile){display:none!import
       <p>Los Motoamigazos son los únicos que pueden efectuar el canje de un producto por Moto Coins y Mutual Moto se compromete a abonar el mismo valor en dinero real al instante.</p>
     </div>
     <div class="association-form-unavailable" id="associationFormNotice" role="status">
-<iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdVQwl7i3t5Je6uRi5CFxHSdy2ruFTeXwXFKJtT_w5o1S6kDw/viewform?embedded=true" width="700" height="520" frameborder="0" marginheight="0" marginwidth="0">Cargando…</iframe>
+<iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdVQwl7i3t5Je6uRi5CFxHSdy2ruFTeXwXFKJtT_w5o1S6kDw/viewform?embedded=true" width="700" height="520" frameborder="0" marginheight="0" marginwidth="0" loading="lazy" title="Formulario de asociación para comercios Motoamigazos">Cargando…</iframe>
     </div>
     <iframe class="association-iframe" id="associationIframe" src="about:blank" title="Formulario para asociarse como Motoamigazo" style="display:none"></iframe>
   </div>
@@ -1820,7 +1874,7 @@ html.mm-public-profile-route body>:not(#mmPublicMotoProfile){display:none!import
 </div>
 
 <header id="siteHeader">
-<h1><i class="fas fa-motorcycle"></i> Mutual Moto</h1>
+<h1><img class="site-brand-icon" src="./mutualmoto.png" alt="" width="38" height="38" decoding="async"> <span>Mutual Moto</span></h1>
 <div class="header-auth-actions">
 <button type="button" class="header-auth-btn" data-pre-section="about"><i class="fas fa-users"></i> Sobre nosotros</button>
 <button type="button" class="header-auth-btn" data-pre-section="guide"><i class="fas fa-map-marked-alt"></i> Aprende sobre el mapa</button>
@@ -2036,12 +2090,13 @@ html.mm-public-profile-route body>:not(#mmPublicMotoProfile){display:none!import
 </aside>
 <div id="map-wrapper">
 <iframe id="wazeIframeA" class="waze-frame active"
-src="https://embed.waze.com/iframe?zoom=11&lat=-34.608&lon=-58.40&ct=livemap"
+src="https://embed.waze.com/es/iframe?zoom=11&lat=-34.608&lon=-58.40&ct=livemap"
 loading="eager" frameborder="0" allowfullscreen></iframe>
 <iframe id="wazeIframeB" class="waze-frame"
 src="about:blank"
 loading="eager" frameborder="0" allowfullscreen></iframe>
 <div id="map"></div>
+<a class="mm-map-attribution" href="https://www.waze.com/" target="_blank" rel="noopener noreferrer" aria-label="Mapa base y datos de tráfico proporcionados por Waze">Mapa base y tráfico: Waze</a>
 <div class="waze-loading" id="wazeLoading"><i class="fas fa-spinner"></i> Centrando...</div>
 <div id="wazeLegend">
 <div class="legend-header" id="wazeLegendHeader">
@@ -2816,6 +2871,7 @@ function detectMapLowPowerMode(){
   return constrainedCpu||constrainedMemory||dataSaver||olderTouchDevice||reducedMotion;
 }
 const MM_LOW_POWER_MODE=detectMapLowPowerMode();
+const MM_REDUCED_MOTION=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 const MM_MOBILE_PERFORMANCE_MODE=isMobileLayout();
 // Limita el DOM de tarjetas en pantallas pequeñas; el resto sigue disponible con "Mostrar más".
 const INITIAL_CARDS=MM_LOW_POWER_MODE?(MM_MOBILE_PERFORMANCE_MODE?18:36):(MM_MOBILE_PERFORMANCE_MODE?32:72);
@@ -3136,7 +3192,7 @@ async function postToSheets(action,data){
     }
     if(!accountPassword&&currentUser&&!currentUser.isGuest&&accountIdentifier){
       var enteredPassword='';
-      var credentialPrompt=action==='delete_place'?'Para eliminar una dirección del mapa, validá la contraseña de tu cuenta desarrollador:':((action==='resolve_siniestro_qr'||action==='clear_user_incidents_after_qr')?'Para retirar el incidente del mapa y de la sala grupal, validá la contraseña de tu cuenta:':(action==='register_denuncia_servicios_ba'?'Para registrar la denuncia en Google Sheets, validá la contraseña de tu cuenta:':((action==='add_place'||action==='register_siniestro')?'Para guardar esta actividad en Mutual Moto, validá la contraseña de tu cuenta:':'Para guardar tus puntos y Moto Coins en Google Sheets, ingresá la contraseña de tu cuenta:')));
+      var credentialPrompt=action==='delete_place'?'Para eliminar una dirección del mapa, validá la contraseña de tu cuenta desarrollador:':((action==='resolve_siniestro_qr'||action==='clear_user_incidents_after_qr')?'Para cerrar el incidente y marcar activo = FALSE, validá la contraseña de tu cuenta:':(action==='register_denuncia_servicios_ba'?'Para registrar la denuncia en Google Sheets, validá la contraseña de tu cuenta:':((action==='add_place'||action==='register_siniestro')?'Para guardar esta actividad en Mutual Moto, validá la contraseña de tu cuenta:':'Para guardar tus puntos y Moto Coins en Google Sheets, ingresá la contraseña de tu cuenta:')));
       try{enteredPassword=String(window.prompt(credentialPrompt)||'')}catch(_){}
       if(!enteredPassword){
         try{if(typeof showAppNotification==='function')showAppNotification('No se pudo completar la operación: falta validar la contraseña de la cuenta.','fa-lock')}catch(_){}
@@ -3234,23 +3290,28 @@ const map=L.map('map',{
   inertiaDeceleration:MM_LOW_POWER_MODE?3600:3000,
   inertiaMaxSpeed:1200,
   wheelDebounceTime:MM_LOW_POWER_MODE?70:40,
-  zoomSnap:1,
-  zoomDelta:1,
+  /* El nivel de zoom no se endurece en equipos modestos: el mapa conserva
+     incrementos finos y el gesto de pellizco puede mantener escalas intermedias. */
+  zoomSnap:0.25,
+  zoomDelta:0.5,
   tapTolerance:15,
-  zoomAnimation:!MM_LOW_POWER_MODE,
-  markerZoomAnimation:!MM_LOW_POWER_MODE,
-  fadeAnimation:!MM_LOW_POWER_MODE,
+  zoomAnimation:!MM_REDUCED_MOTION,
+  markerZoomAnimation:!MM_LOW_POWER_MODE&&!MM_REDUCED_MOTION,
+  fadeAnimation:!MM_LOW_POWER_MODE&&!MM_REDUCED_MOTION,
   zoomAnimationThreshold:4
 }).setView([INITIAL_VIEW.lat,INITIAL_VIEW.lng],INITIAL_VIEW.zoom);
 
 function configureMapZoomMode(){
   const mobile=isMobileLayout();
-  map.options.zoomSnap=mobile?(MM_LOW_POWER_MODE?1:0.5):1;
-  map.options.zoomDelta=mobile?(MM_LOW_POWER_MODE?1:0.5):1;
+  /* La optimización no debe resetear ni restringir el zoom del usuario.
+     Se mantiene el mismo paso fino en Desktop y Mobile; solo se aligera
+     la animación de marcadores y fundidos en dispositivos modestos. */
+  map.options.zoomSnap=0.25;
+  map.options.zoomDelta=0.5;
   map.options.tapTolerance=mobile?8:15;
-  map.options.zoomAnimation=!MM_LOW_POWER_MODE;
-  map.options.fadeAnimation=!MM_LOW_POWER_MODE;
-  map.options.markerZoomAnimation=!MM_LOW_POWER_MODE&&!mobile;
+  map.options.zoomAnimation=!MM_REDUCED_MOTION;
+  map.options.fadeAnimation=!MM_LOW_POWER_MODE&&!MM_REDUCED_MOTION;
+  map.options.markerZoomAnimation=!MM_LOW_POWER_MODE&&!MM_REDUCED_MOTION&&!mobile;
 }
 configureMapZoomMode();
 window.addEventListener('resize',function(){try{configureMapZoomMode()}catch(_){} });
@@ -3309,7 +3370,7 @@ function buildWazeUrl(center,zoom){
   let z=Math.round(zoom);
   if(z<3)z=3;
   if(z>16)z=16;
-  return 'https://embed.waze.com/iframe?zoom='+z+'&lat='+center.lat.toFixed(6)+'&lon='+center.lng.toFixed(6)+'&ct=livemap';
+  return 'https://embed.waze.com/es/iframe?zoom='+z+'&lat='+center.lat.toFixed(6)+'&lon='+center.lng.toFixed(6)+'&ct=livemap';
 }
 function openWazeNavigation(toLat,toLng){
   const tLat=Number(toLat).toFixed(6);
@@ -3332,15 +3393,8 @@ function getActiveFrame(){return wazeActiveFrame==='A'?wazeIframeA:wazeIframeB}
 function getInactiveFrame(){return wazeActiveFrame==='A'?wazeIframeB:wazeIframeA}
 function applyWazeFrameTransformDesktop(frame,baseCenter,baseZoom,center,zoom){
   if(!frame||!baseCenter||baseZoom===null)return null;
-  const basePx=map.project(baseCenter,zoom);
-  const currPx=map.project(center,zoom);
-  const dx=currPx.x-basePx.x;
-  const dy=currPx.y-basePx.y;
-  frame.style.transform='translate('+(-dx)+'px,'+(-dy)+'px)';
-  return{dx:dx,dy:dy,scale:1};
-}
-function applyWazeFrameTransformMobile(frame,baseCenter,baseZoom,center,zoom){
-  if(!frame||!baseCenter||baseZoom===null)return null;
+  /* Waze solo admite niveles enteros en la URL; Leaflet conserva el zoom
+     exacto y esta transformación aplica la diferencia sin volver al tamaño base. */
   const basePx=map.project(baseCenter,baseZoom);
   const currPx=map.project(center,baseZoom);
   const scale=Math.pow(2,zoom-baseZoom);
@@ -3349,9 +3403,15 @@ function applyWazeFrameTransformMobile(frame,baseCenter,baseZoom,center,zoom){
   frame.style.transform='translate3d('+(-dx)+'px,'+(-dy)+'px,0) scale('+scale+')';
   return{dx:dx,dy:dy,scale:scale};
 }
+function applyWazeFrameTransformMobile(frame,baseCenter,baseZoom,center,zoom){
+  /* Misma geometría en Mobile y Desktop para que el cambio de orientación
+     tampoco modifique el nivel de zoom ni el tamaño aparente del mapa. */
+  return applyWazeFrameTransformDesktop(frame,baseCenter,baseZoom,center,zoom);
+}
 function scheduleMobileWazeSync(frame,baseCenter,baseZoom,center,zoom){
   if(!isMobileLayout()||!frame||!baseCenter||baseZoom===null)return;
-  if(wazeReloadPending)return;
+  /* No se pausa la transformación mientras carga el iframe secundario:
+     el mapa activo sigue reflejando el zoom y el desplazamiento actuales. */
   applyWazeFrameTransformMobile(frame,baseCenter,baseZoom,center,zoom);
 }
 function applyWazeFrameTransform(frame,baseCenter,baseZoom,center,zoom){
@@ -3529,15 +3589,15 @@ map.on('zoomanim',function(e){
 });
 let mobileWazeZoomFrame=0;
 map.on('zoom',function(){
-  /* zoomanim ya actualiza los dispositivos que tienen animación habilitada.
-     En modo sin animación agrupamos los eventos zoom en un único cuadro. */
-  if(!isMobileLayout()||map.options.zoomAnimation)return;
-  if(!wazeIsZooming||!wazeBaseCenter||wazeBaseZoom===null||wazeReloadPending||mobileWazeZoomFrame)return;
+  /* zoomanim actualiza el mapa cuando hay animación. Si no la hay, se agrupan
+     los eventos en un solo cuadro, tanto en escritorio como en móviles. */
+  if(map.options.zoomAnimation||!wazeBaseCenter||wazeBaseZoom===null||mobileWazeZoomFrame)return;
   mobileWazeZoomFrame=requestAnimationFrame(function(){
     mobileWazeZoomFrame=0;
-    if(!wazeIsZooming||!wazeBaseCenter||wazeBaseZoom===null||wazeReloadPending)return;
-    const active=getActiveFrame();
-    scheduleMobileWazeSync(active,wazeBaseCenter,wazeBaseZoom,map.getCenter(),map.getZoom());
+    if(!wazeBaseCenter||wazeBaseZoom===null)return;
+    applyWazeFrameTransform(
+      getActiveFrame(),wazeBaseCenter,wazeBaseZoom,map.getCenter(),map.getZoom()
+    );
   });
 });
 map.on('zoomend',function(){
@@ -3572,7 +3632,10 @@ function queueDesktopWazeSync(){
     }
 
     if(targetZoom!==wazeBaseZoom){
-      recenterImmediate();
+      /* Actualiza Waze en el iframe secundario sin bloquear los controles Leaflet.
+         El usuario puede seguir acercando/alejando y el siguiente swap se ajusta
+         al último centro y zoom reales. */
+      startPreload(false);
     }else{
       applyWazeFrameTransformDesktop(
         getActiveFrame(),
@@ -3819,6 +3882,9 @@ const donateCoinsModal=document.getElementById('donateCoinsModal');
 let allPlaces=[];
 let markerMap=new Map();
 const placeMarkerCache=new Map();
+/* Conserva la categoría del grupo donde está cada marcador para actualizar
+   solamente las altas, bajas o cambios, sin reconstruir todos los clusters. */
+const markerCategoryById=new Map();
 let currentSearch='';
 let userLocation=null;
 let userMarker=null;
@@ -4846,6 +4912,7 @@ function getOrCreatePlaceMarker(place,zOff){
   if(!marker){
     marker=L.marker([place.lat,place.lng],{icon:buildIcon(place),zIndexOffset:zOff});
     marker._mmPlace=place;
+    marker._mmZIndexOffset=zOff;
     marker._mmSignature=signature;
     marker.bindPopup(buildPopupHtml(place),{maxWidth:300});
     marker.on('click',function(){
@@ -4859,7 +4926,12 @@ function getOrCreatePlaceMarker(place,zOff){
     marker._mmPlace=place;
     const ll=marker.getLatLng();
     if(ll.lat!==place.lat||ll.lng!==place.lng)marker.setLatLng([place.lat,place.lng]);
-    marker.setZIndexOffset(zOff);
+    /* Leaflet puede recalcular el z-index y reposicionar el icono. Solo se
+       solicita cuando la prioridad realmente cambió. */
+    if(marker._mmZIndexOffset!==zOff){
+      marker.setZIndexOffset(zOff);
+      marker._mmZIndexOffset=zOff;
+    }
     if(marker._mmSignature!==signature){
       marker.setIcon(buildIcon(place));
       marker.setPopupContent(buildPopupHtml(place));
@@ -4896,32 +4968,83 @@ function renderPlaces(){
   }else{
     noResults.style.display='none';
   }
-  ALL_CATEGORIES.forEach(function(cat){clusterGroups[cat].clearLayers()});
-  markerMap.clear();
+
+  /* Actualización diferencial de clusters:
+     - Los marcadores que siguen visibles permanecen en su grupo.
+     - Solo se retiran los que ya no cumplen los filtros.
+     - Solo se agregan los nuevos o los que cambiaron de categoría.
+     Esto evita clearLayers()+addLayers() sobre todo el mapa en cada búsqueda,
+     cambio de categoría o actualización de datos. */
+  const nextMarkerMap=new Map();
+  const nextCategoryMap=new Map();
+  const markersToAddByCat=Object.create(null);
+  const markersToRemoveByCat=Object.create(null);
+  ALL_CATEGORIES.forEach(function(cat){
+    markersToAddByCat[cat]=[];
+    markersToRemoveByCat[cat]=[];
+  });
+
   if(!focusedIncidentId){
-    const markersByCat={};
-    ALL_CATEGORIES.forEach(function(cat){markersByCat[cat]=[]});
     for(let i=0;i<filtered.length;i++){
       const place=filtered[i];
+      const category=place.category;
+      const group=clusterGroups[category];
+      if(!group)continue;
       let zOff=0;
       if(place.descuento)zOff=1800;
       else if(place.sponsored)zOff=1500;
       if(place.id===focusedPlaceId)zOff=2500;
       const marker=getOrCreatePlaceMarker(place,zOff);
-      markerMap.set(place.id,marker);
-      markersByCat[place.category].push(marker);
-    }
-    ALL_CATEGORIES.forEach(function(cat){
-      if(markersByCat[cat].length>0)clusterGroups[cat].addLayers(markersByCat[cat]);
-    });
-    const validPlaceIds=new Set(allPlaces.map(function(p){return p.id}));
-    placeMarkerCache.forEach(function(cachedMarker,id){
-      if(!validPlaceIds.has(id)){
-        try{cachedMarker.off()}catch(_){}
-        placeMarkerCache.delete(id);
+      const previousMarker=markerMap.get(place.id);
+      const previousCategory=markerCategoryById.get(place.id);
+
+      if(previousMarker&&previousMarker===marker&&previousCategory===category){
+        /* Si un flujo externo retiró el grupo, se repara sin recrear el icono. */
+        if(!group.hasLayer(marker))markersToAddByCat[category].push(marker);
+      }else{
+        if(previousMarker&&previousCategory&&markersToRemoveByCat[previousCategory]){
+          markersToRemoveByCat[previousCategory].push(previousMarker);
+        }
+        markersToAddByCat[category].push(marker);
       }
-    });
+      nextMarkerMap.set(place.id,marker);
+      nextCategoryMap.set(place.id,category);
+    }
   }
+
+  /* Bajas: se agrupan por categoría para que MarkerCluster procese cada lote
+     una sola vez en lugar de recalcular el cluster tras cada marcador. */
+  markerMap.forEach(function(previousMarker,id){
+    if(nextMarkerMap.has(id))return;
+    const previousCategory=markerCategoryById.get(id);
+    if(previousCategory&&markersToRemoveByCat[previousCategory]){
+      markersToRemoveByCat[previousCategory].push(previousMarker);
+    }
+  });
+  ALL_CATEGORIES.forEach(function(cat){
+    const group=clusterGroups[cat];
+    const removed=markersToRemoveByCat[cat];
+    const added=markersToAddByCat[cat];
+    if(removed.length){
+      if(typeof group.removeLayers==='function')group.removeLayers(removed);
+      else removed.forEach(function(marker){group.removeLayer(marker)});
+    }
+    if(added.length)group.addLayers(added);
+  });
+
+  markerMap=nextMarkerMap;
+  markerCategoryById.clear();
+  nextCategoryMap.forEach(function(category,id){markerCategoryById.set(id,category)});
+
+  /* Limpieza de caché únicamente para lugares eliminados del conjunto fuente. */
+  const validPlaceIds=new Set(allPlaces.map(function(p){return p.id}));
+  placeMarkerCache.forEach(function(cachedMarker,id){
+    if(!validPlaceIds.has(id)){
+      try{cachedMarker.off()}catch(_){ }
+      placeMarkerCache.delete(id);
+    }
+  });
+
   placesList.innerHTML='';
   renderedCount=0;
   renderCardsChunk();
@@ -4964,25 +5087,7 @@ function renderCardsChunk(){
     }
     rateRow+='</span></div>';
     card.innerHTML=devBadgeHtml+'<div class="category" style="color:'+colors[place.category]+'">'+escapeHtml(place.rubro||categoryLabels[place.category])+discountHtml+patronHtml+'</div><h3>'+highlight(place.name,term)+'</h3><p class="address"><i class="fas fa-map-pin"></i> '+addrText+'</p>'+ratingHtml+distHtml+rateRow+'<div class="card-actions"><button class="share-place-btn" data-place-id="'+escapeHtml(place.id)+'"><i class="fas fa-share-alt"></i></button>'+delBtnHtml+'</div>';
-    card.addEventListener('click',(function(p){
-      return function(ev){
-        if(ev.target.closest('.delete-btn'))return;
-        if(ev.target.closest('.share-place-btn'))return;
-        if(ev.target.closest('.cr-star'))return;
-        ensureUnlocked();
-        focusPlaceOnMap(p);
-      };
-    })(place));
-    if(place.isCustom){
-      const delBtn=card.querySelector('.delete-btn');
-      if(delBtn)delBtn.addEventListener('click',(function(id){
-        return function(ev){ev.stopPropagation();deleteCustomPlace(id)};
-      })(place.id));
-    }
-    const shareBtn=card.querySelector('.share-place-btn');
-    if(shareBtn)shareBtn.addEventListener('click',(function(id){
-      return function(ev){ev.stopPropagation();openPlaceShareModal(id)};
-    })(place.id));
+    /* Los clics se procesan en un único listener delegado de #places-list. */
     fragment.appendChild(card);
   }
   placesList.appendChild(fragment);
@@ -5000,6 +5105,37 @@ function renderCardsChunk(){
   }
 }
 loadMoreBtn.addEventListener('click',renderCardsChunk);
+/* Delegación de eventos: mantiene las mismas acciones de las tarjetas sin
+   crear dos o tres listeners por cada comercio que se agrega a la lista. */
+placesList.addEventListener('click',function(ev){
+  const target=ev.target;
+  if(!target||!target.closest)return;
+  const card=target.closest('.place-card');
+  if(!card)return;
+
+  const deleteButton=target.closest('.delete-btn');
+  if(deleteButton){
+    ev.preventDefault();
+    ev.stopPropagation();
+    deleteCustomPlace(card.dataset.id);
+    return;
+  }
+  const shareButton=target.closest('.share-place-btn');
+  if(shareButton){
+    ev.preventDefault();
+    ev.stopPropagation();
+    const placeId=shareButton.dataset.placeId||card.dataset.id;
+    openPlaceShareModal(placeId);
+    return;
+  }
+  /* El listener ya existente en document.body registra las estrellas. */
+  if(target.closest('.cr-star'))return;
+
+  const place=allPlaces.find(function(item){return String(item.id)===String(card.dataset.id)});
+  if(!place)return;
+  ensureUnlocked();
+  focusPlaceOnMap(place);
+});
 function submitRating(place,value){
   if(!place)return;
   if(!value||value<1||value>5)return;
@@ -5153,6 +5289,7 @@ function focusIncidentOnMap(incident){
   try{map.closePopup()}catch(_){}
   ALL_CATEGORIES.forEach(function(cat){clusterGroups[cat].clearLayers()});
   markerMap.clear();
+  markerCategoryById.clear();
   chatLocationsLayer.clearLayers();
   chatMarkerMap.clear();
   incidentsLayer.clearLayers();
@@ -5233,38 +5370,37 @@ async function solveIncident(incidentId){
   const inc=incidents.find(function(it){return String(it.id||'')===incidentId});
   if(!inc)return;
   if(!isIncidentOwner(inc)){
-    alert('Solo el Motoamigo que emitió este reporte puede eliminarlo.');
+    alert('Solo el Motoamigo que emitió este reporte puede cerrarlo.');
     return;
   }
-  if(!confirm('¿Eliminar este incidente? Se enviará el pedido de borrado a Google Sheets y se difundirá el cierre al mapa y a la sala general.'))return;
+  if(!confirm('¿Cerrar este incidente? La fila se conservará en Google Sheets y se marcará activo = FALSE. Después se retirará del mapa y de la sala general.'))return;
   const wasFocused=focusedIncidentId===incidentId;
   incidentsBeingResolved.add(incidentId);
   try{
     renderAllIncidents();
-    /* Apps Script devuelve una confirmación firmada por operationId a este iframe. */
+    /* Apps Script confirma el cambio de estado antes de difundir el cierre. */
     const saved=await postToSheets('resolve_siniestro_qr',{siniestroId:incidentId,resolverRole:'user',source:'incident_owner'});
     if(!saved||saved.ok!==true){
-      const detail=saved&&saved.error?saved.error:(saved&&saved.authRequired?'Falta validar la cuenta.':'No se pudo confirmar el borrado en Google Sheets.');
-      showAppNotification('No se eliminó el incidente: '+detail,'fa-triangle-exclamation');
-      alert('No se pudo confirmar la eliminación en Google Sheets.\n\n'+detail+'\n\nEl incidente se conserva en el mapa y en la sala pública para que puedas volver a intentarlo.');
+      const detail=saved&&saved.error?saved.error:(saved&&saved.authRequired?'Falta validar la cuenta.':'No se pudo confirmar activo = FALSE en Google Sheets.');
+      showAppNotification('No se cerró el incidente: '+detail,'fa-triangle-exclamation');
+      alert('No se pudo actualizar el estado en Google Sheets.\n\n'+detail+'\n\nEl incidente se conserva en el mapa y en la sala pública para que puedas volver a intentarlo.');
       return;
     }
     const broadcasted=await publishResolve(incidentId,'user');
-    // Sheets ya confirmó el borrado: se retira también de este dispositivo aunque
-    // MQTT no esté disponible. El historial resuelto local se publicará al reconectar.
+    // Sheets ya confirmó activo = FALSE; ahora se retira la copia visible local.
     mmFinalizeScannedQrResolution(incidentId,'user',true);
     if(wasFocused)clearFocusMode();
     else renderAllIncidents();
     updateIncidentBadges();
     if(!broadcasted){
-      showAppNotification('El incidente se eliminó de Google Sheets y de este dispositivo. No se pudo avisar ahora a los demás; el historial resuelto se sincronizará cuando vuelva la conexión MQTT.','fa-triangle-exclamation');
+      showAppNotification('El reporte quedó guardado con activo = FALSE. Se retiró de este dispositivo; el cierre se sincronizará al reconectar MQTT.','fa-triangle-exclamation');
     }else{
-      showAppNotification('Incidente eliminado de Google Sheets, del mapa y de la sala general.','fa-check-circle');
+      showAppNotification('Reporte marcado como inactivo y retirado del mapa y de la sala general.','fa-check-circle');
     }
   }catch(error){
     const detail=error&&error.message?error.message:String(error||'Error desconocido');
-    showAppNotification('No se pudo eliminar el incidente. El reporte se conserva.','fa-triangle-exclamation');
-    alert('No se pudo eliminar el incidente.\n\n'+detail+'\n\nEl reporte se conserva para que puedas intentarlo nuevamente.');
+    showAppNotification('No se pudo cerrar el incidente. El reporte se conserva.','fa-triangle-exclamation');
+    alert('No se pudo cerrar el incidente.\n\n'+detail+'\n\nEl reporte se conserva para que puedas intentarlo nuevamente.');
   }finally{
     incidentsBeingResolved.delete(incidentId);
     try{renderAllIncidents()}catch(_){}
@@ -5992,7 +6128,7 @@ function buildIncidentPopupHtml(incident){
   if(sid)idHtml=' · ID: <strong>'+escapeHtml(sid)+'</strong>';
   const isOwner=isIncidentOwner(incident);
   let solveBtn='';
-  if(isOwner&&!incidentsBeingResolved.has(String(incident.id)))solveBtn='<button class="solve incident-solve-action" data-incident-id="'+escapeHtml(incident.id)+'"><i class="fas fa-trash-alt"></i> Eliminar reporte</button>';
+  if(isOwner&&!incidentsBeingResolved.has(String(incident.id)))solveBtn='<button class="solve incident-solve-action" data-incident-id="'+escapeHtml(incident.id)+'"><i class="fas fa-check-circle"></i> Cerrar reporte</button>';
   return '<div class="incident-popup"><div class="ip-title" style="color:'+col+'"><i class="fas '+incidentIconClass(incident.kind)+'"></i> '+typeLabel+'</div><div><span class="ip-zone">'+escapeHtml(incident.zone||'Provincia')+'</span></div>'+severityRow+textHtml+'<div class="ip-line"><i class="fas fa-clock"></i> '+formatTimeAgo(incident.ts)+' · '+timeStr+'</div><div class="ip-actions"><button class="route" data-waze-nav-lat="'+incident.lat+'" data-waze-nav-lng="'+incident.lng+'"><i class="fas fa-route"></i> Ir con Waze</button>'+solveBtn+'</div><span class="ip-author"><i class="fas fa-user"></i> Reportado por '+escapeHtml(nick)+idHtml+'</span></div>';
 }
 function renderIncidentMarker(incident){
@@ -6298,12 +6434,32 @@ async function checkAlertPassword(){
       });
     }
     if(valid){
-      const resolvedAlertId=activeUserAlert?activeUserAlert.id:null;
-      dismissUserAlert();
-      if(resolvedAlertId)publishResolve(resolvedAlertId,getQrResolverRole());
-      if(resolvedAlertId)removePublicMessagesByAlertId(resolvedAlertId);
-      showAppNotification('Alerta resuelta y retirada de la sala general.','fa-check-circle');
-      alert('✓ Alerta cerrada correctamente.');
+      const resolvedAlertId=activeUserAlert?String(activeUserAlert.id||'').trim():'';
+      if(resolvedAlertId){
+        /* La contraseña ya fue validada contra la cuenta; se reutiliza para
+           confirmar el cambio de estado antes de cerrar la alerta localmente. */
+        if(authState.user)authState.user.password=v;
+        const resolverRole=getQrResolverRole();
+        const saved=await postToSheets('resolve_siniestro_qr',{
+          siniestroId:resolvedAlertId,
+          resolverRole:resolverRole,
+          source:'owner_password'
+        });
+        if(!saved||saved.ok!==true){
+          const detail=saved&&saved.error?saved.error:(saved&&saved.authRequired?'Falta validar la contraseña de la cuenta.':'No se pudo confirmar activo = FALSE en Google Sheets.');
+          alertError.textContent='No se pudo cerrar la alerta: '+detail;
+          showAppNotification('La alerta sigue activa porque Google Sheets no confirmó el cambio de estado.','fa-triangle-exclamation');
+          alert('No se cerró la alerta. El reporte sigue activo y permanece en el mapa y en la sala.\n\n'+detail);
+          return;
+        }
+        mmFinalizeScannedQrResolution(resolvedAlertId,resolverRole);
+        const broadcasted=await publishResolve(resolvedAlertId,resolverRole);
+        showAppNotification('Alerta guardada con activo = FALSE y retirada de la sala general.','fa-check-circle');
+        if(!broadcasted)showAppNotification('El estado se guardó en Google Sheets; el aviso a los demás dispositivos se sincronizará al reconectar MQTT.','fa-triangle-exclamation');
+      }else{
+        dismissUserAlert();
+      }
+      alert('✓ Alerta cerrada correctamente. Su registro se conserva en Siniestros con activo = FALSE.');
     }else{
       alertError.textContent='Contraseña incorrecta.';
       alertPasswordInput.value='';
@@ -6575,8 +6731,8 @@ function showQrResolveSuccess(role,sev){
 function mmFinalizeScannedQrResolution(incidentId,resolverRole){
   incidentId=String(incidentId||'').trim();
   if(!incidentId)return false;
-  // Esta función solo actualiza el dispositivo actual. El borrado de Sheets
-  // debe haberse confirmado antes de invocarla desde el escáner QR.
+  // Esta función solo actualiza la vista local. Apps Script ya debe haber
+  // confirmado activo = FALSE antes de retirar el reporte de la interfaz.
   removePublicMessagesByAlertId(incidentId);
   markAlertResolved(incidentId);
   markIncidentResolved(incidentId);
@@ -6605,13 +6761,13 @@ async function mmCompleteScannedQrResolution(incidentId,resolverRole,severity,pl
   if(mmQrResolutionInFlight.has(incidentId))return {ok:false,pending:true,error:'Este QR ya se está procesando.'};
   // Una copia local pudo haber quedado marcada como resuelta por una versión
   // anterior aunque Sheets no se hubiera actualizado. Permitimos reescanear el
-  // mismo QR: Apps Script confirmará si la fila ya fue eliminada o sigue pendiente.
+  // mismo QR: Apps Script verificará si la fila ya está inactiva o sigue activa.
   var wasPreviouslyResolved=isAlertResolved(incidentId)||isIncidentResolved(incidentId);
   mmQrResolutionInFlight.add(incidentId);
   stopQrCamera();
   try{
-    showAppNotification('Verificando el QR y eliminando el registro en Google Sheets…','fa-spinner');
-    // Primero se confirma el borrado real en Siniestros. Si Apps Script falla,
+    showAppNotification('Verificando el QR y actualizando activo = FALSE en Google Sheets…','fa-spinner');
+    // Primero se confirma el cambio de estado en Siniestros. Si Apps Script falla,
     // no se publica el cierre ni se quita el incidente del mapa/sala grupal.
     var saved=await postToSheets('resolve_siniestro_qr',{
       siniestroId:incidentId,
@@ -6621,32 +6777,32 @@ async function mmCompleteScannedQrResolution(incidentId,resolverRole,severity,pl
     if(!saved||saved.ok!==true){
       var detail=saved&&saved.error?saved.error:(saved&&saved.authRequired?
         'Iniciá sesión con una cuenta Motoamigo o de comercio autorizada.':
-        'Apps Script no confirmó el borrado.');
+        'Apps Script no confirmó la actualización de activo = FALSE.');
       showAppNotification('No se retiró el incidente: '+detail,'fa-triangle-exclamation');
-      alert('No se pudo completar la resolución del QR.\n\n'+detail+'\n\nEl reporte permanece en Google Sheets, el mapa y la sala grupal. Podés volver a escanear el mismo QR cuando se restablezca la conexión.');
+      alert('No se pudo completar la resolución del QR.\n\n'+detail+'\n\nEl reporte permanece activo en Google Sheets, el mapa y la sala grupal. Podés volver a escanear el mismo QR cuando se restablezca la conexión.');
       return saved||{ok:false,error:detail};
     }
 
-    // Una vez confirmado el borrado, retirar inmediatamente la copia local.
+    // Una vez confirmado activo = FALSE, retirar inmediatamente la copia local.
     // La difusión MQTT se intenta después y ya no bloquea el cierre en este equipo.
     mmFinalizeScannedQrResolution(incidentId,resolverRole);
     closeQrScanModal();
     var broadcasted=await publishResolve(incidentId,resolverRole);
     if(!broadcasted){
       try{schedulePublishPublicHistory()}catch(_){}
-      showAppNotification('Incidente eliminado de Google Sheets, del mapa y de esta sala. No se pudo avisar ahora a los demás dispositivos; el historial resuelto se difundirá al reconectar MQTT.','fa-triangle-exclamation');
+      showAppNotification('El reporte quedó guardado con activo = FALSE y se retiró de esta sala. No se pudo avisar ahora a los demás dispositivos; el historial resuelto se difundirá al reconectar MQTT.','fa-triangle-exclamation');
     }else{
-      showAppNotification('Incidente eliminado de Google Sheets, del mapa y de la sala grupal.','fa-check-circle');
+      showAppNotification('Reporte marcado como inactivo y retirado del mapa y de la sala grupal.','fa-check-circle');
     }
     if(wasPreviouslyResolved){
-      alert('✓ El QR ya había sido procesado localmente. Se verificó nuevamente en Google Sheets y se sincronizó su eliminación.');
+      alert('✓ El QR ya había sido procesado localmente. Se verificó nuevamente en Google Sheets y el reporte permanece registrado con activo = FALSE.');
     }else if(plainQr){
       if(resolverRole==='developer'||resolverRole==='kiosk')showQrResolveSuccess(resolverRole,'');
       else addQrScanRewards('QR de asistencia resuelto');
     }else{
       showQrResolveSuccess(resolverRole,severity||'');
     }
-    return {ok:true,broadcasted:broadcasted,deleted:saved.deleted||0};
+    return {ok:true,broadcasted:broadcasted,updated:saved.updated||0,matched:saved.matched||0};
   }catch(error){
     var message=error&&error.message?error.message:String(error||'Error desconocido');
     showAppNotification('No se pudo resolver el QR. El incidente se conserva.','fa-triangle-exclamation');
@@ -6824,7 +6980,8 @@ function mmBuildSiniestroSheetPayload(item){
     severity:gravedad,
     descripcion:String(item.text||item.descripcion||'').slice(0,500),
     zona:String(item.zone||item.zona||''),
-    fecha:new Date(ts).toISOString()
+    fecha:new Date(ts).toISOString(),
+    activo:true
   };
 }
 
@@ -11196,6 +11353,11 @@ function MM_scheduleMapResize(){
       var wrapper=document.getElementById('map-wrapper');
       if(!wrapper||wrapper.clientWidth<=0||wrapper.clientHeight<=0)return;
       map.invalidateSize({pan:false,animate:false,debounceMoveend:true});
+      /* invalidateSize no cambia el zoom; se reaplica la transformación para
+         conservar la escala tras rotar el teléfono o redimensionar la ventana. */
+      if(typeof wazeBaseCenter!=='undefined'&&wazeBaseCenter&&typeof wazeBaseZoom!=='undefined'&&wazeBaseZoom!==null){
+        applyWazeFrameTransform(getActiveFrame(),wazeBaseCenter,wazeBaseZoom,map.getCenter(),map.getZoom());
+      }
     }catch(_){}
   });
 }
@@ -11453,6 +11615,7 @@ const resolveParam=urlParams.get('resolve');
     }
   }
 
+  var mmInitialMapCenterApplied=false;
   function enterMapDirectly(){
     /* La sesión recordada también crea el estado de historial necesario para Atrás. */
     try{showMapPage()}catch(e){
@@ -11460,7 +11623,15 @@ const resolveParam=urlParams.get('resolve');
       if(mapPage)mapPage.classList.remove('hidden');
     }
     setTimeout(function(){
-      try{map.invalidateSize(true)}catch(_){}
+      try{
+        /* La primera vista se centra después de que el contenedor ya sea visible.
+           No se vuelve a ejecutar al regresar desde una sección ni tras mover el mapa. */
+        map.invalidateSize({pan:false,animate:false});
+        if(!mmInitialMapCenterApplied){
+          map.setView([INITIAL_VIEW.lat,INITIAL_VIEW.lng],INITIAL_VIEW.zoom,{animate:false});
+          mmInitialMapCenterApplied=true;
+        }
+      }catch(_){}
       try{recenterImmediate()}catch(_){}
       if(typeof MM_scheduleMapResize==='function')MM_scheduleMapResize();
     },300);
