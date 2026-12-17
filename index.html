@@ -37,6 +37,58 @@ try{
   html.mm-guest-start #floatingToggleBtn {display:none!important;pointer-events:none!important}
   /* Las cuentas recordadas no deben mostrar el encabezado de navegación público. */
   html.mm-auth-start #siteHeader {display:none!important}
+
+
+/* Promociones visibles junto al formulario de inscripción de Motoamigos. */
+.register-content-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(315px,365px);flex:1 1 auto;min-height:0;overflow:hidden}
+.register-form-column{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;background:#fff}
+.register-form-column .user-registration-intro{max-height:25vh;flex:0 0 auto}
+.register-form-column .register-iframe{flex:1 1 auto;min-height:240px;width:100%;height:100%;max-width:100%;border:0;background:#fff}
+.register-promos-sidebar{min-width:0;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:1rem;background:linear-gradient(180deg,#fffaf4 0%,#f7f9fa 100%);border-left:1px solid #e7e1dc;text-align:left}
+.register-promo-banner{display:flex;align-items:center;justify-content:center;gap:.45rem;padding:.7rem .4rem;margin:0 0 .85rem;border:2px solid #d7ae45;border-radius:12px;background:linear-gradient(115deg,#a71924 0%,#c62828 52%,#12633f 100%);color:#fff;text-align:center;line-height:1.1;box-shadow:0 6px 16px rgba(128,20,31,.15)}
+.register-promo-banner strong{font-size:clamp(1.05rem,1.6vw,1.35rem);font-weight:1000;letter-spacing:.035em;text-shadow:0 2px 4px rgba(0,0,0,.25)}
+.register-promo-banner span{font-size:1.15rem;flex:0 0 auto}
+.register-promos-title{display:flex;align-items:center;gap:.45rem;color:#2c3e50;font-size:1.05rem;margin:0 0 .35rem}
+.register-promos-title i{color:#d35400}
+.register-promos-lead{font-size:.8rem;line-height:1.45;color:#69777d;margin:0 0 .75rem}
+.register-promo-card{padding:.8rem .85rem;margin:.65rem 0;border:1px solid #e0e7ea;border-radius:12px;background:#fff;box-shadow:0 4px 14px rgba(38,55,70,.055)}
+.register-promo-monthly{border-left:4px solid #84939a}
+.register-promo-annual{border:1px solid #d8c27a;background:linear-gradient(135deg,#fffdf3,#fff9df)}
+.register-promo-five{border:1px solid #d9b0a0;background:linear-gradient(135deg,#fff8f2,#fff)}
+.register-promo-tag{display:inline-block;margin-bottom:.25rem;color:#69777d;font-size:.67rem;font-weight:900;letter-spacing:.065em;text-transform:uppercase}
+.register-promo-annual .register-promo-tag{color:#916b00}
+.register-promo-five .register-promo-tag{color:#a44a20}
+.register-promo-price{display:block;color:#263746;font-size:1.55rem;font-weight:950;line-height:1.15}
+.register-promo-price small{font-size:.76rem;font-weight:700;color:#69777d}
+.register-promo-card p{font-size:.77rem;line-height:1.45;color:#5f6c72;margin:.35rem 0 0}
+.register-promo-gift{display:flex;align-items:flex-start;gap:.5rem;padding:.55rem .6rem;margin-top:.6rem;border-radius:9px;background:#eaf7ee;border:1px solid #c9e8d2;color:#28593a;font-size:.74rem;line-height:1.4}
+.register-promo-gift i{color:#24834b;font-size:1rem;flex:0 0 auto;margin-top:.1rem}
+.register-welcome-gift{padding:.85rem .9rem;margin:.8rem 0;border-radius:12px;background:#263746;color:#fff}
+.register-welcome-gift h5{font-size:.9rem;color:#ffe09a;margin:0 0 .45rem}
+.register-welcome-gift h5 i{margin-right:.3rem}
+.register-welcome-gift p{font-size:.75rem;line-height:1.45;color:#e2e9ed;margin:0 0 .45rem}
+.register-welcome-gift ul{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
+.register-welcome-gift li{display:flex;align-items:flex-start;gap:.45rem;font-size:.76rem;line-height:1.4;color:#fff}
+.register-welcome-gift li i{width:1rem;flex:0 0 1rem;color:#f5c967;text-align:center;margin-top:.1rem}
+.register-welcome-gift>small{display:block;margin-top:.55rem;color:#cbd6dc;font-size:.67rem;line-height:1.4}
+.register-promos-footnote{display:flex;align-items:flex-start;gap:.4rem;margin:.65rem .1rem 0;color:#68767c;font-size:.7rem;line-height:1.4}
+.register-promos-footnote i{color:#d35400;flex:0 0 auto;margin-top:.1rem}
+@media(max-width:1000px){
+  .register-box{width:min(760px,98vw);height:94vh;height:94dvh;max-height:94dvh}
+  .register-content-layout{display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden}
+  .register-form-column{flex:0 0 82dvh;height:82dvh;min-height:540px}
+  .register-form-column .user-registration-intro{max-height:27dvh}
+  .register-promos-sidebar{flex:0 0 auto;overflow:visible;border-left:0;border-top:1px solid #e7e1dc;padding:1rem}
+  .register-promos-sidebar .register-promo-card{max-width:620px;margin:.65rem auto}
+  .register-promos-title,.register-promos-lead,.register-promo-banner,.register-welcome-gift,.register-promos-footnote{max-width:620px;margin-left:auto;margin-right:auto}
+}
+@media(max-width:600px){
+  .register-box{width:98vw;height:94vh;height:94dvh;max-height:94dvh}
+  .register-content-layout{min-height:0}
+  .register-form-column{flex-basis:82dvh;height:82dvh;min-height:520px}
+  .register-promos-sidebar{padding:.8rem}
+  .register-promo-price{font-size:1.4rem}
+}
 </style>
 <title>Mutual Moto</title>
 <!-- Favicon vectorial circular: evita que el PNG cuadrado se use como icono de pestaña. -->
@@ -61,6 +113,11 @@ body{font-family:'Segoe UI',sans-serif;background:#f8f9fa;color:#333}
 #authGate.fading{opacity:0;pointer-events:none}
 .gate-card{background:#fff;border-radius:20px;padding:2.5rem 2rem;max-width:460px;width:100%;box-shadow:0 30px 80px rgba(0,0,0,.5);text-align:center}
 .gate-card.gate-card-with-contribution{max-width:620px;max-height:calc(100vh - 2rem);max-height:calc(100dvh - 2rem);overflow-y:auto;overscroll-behavior:contain}
+.gate-card.gate-card-with-contribution{position:relative}
+.gate-close-btn{position:absolute;top:.65rem;right:.7rem;z-index:2;width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:#f1f3f4;color:#34434a;font-size:1.15rem;cursor:pointer;transition:background .18s ease,transform .18s ease}
+.gate-close-btn:hover{background:#e2e7e9;transform:scale(1.06)}
+.gate-close-btn:focus-visible{outline:3px solid rgba(211,84,0,.4);outline-offset:2px}
+@media(max-width:520px){.gate-close-btn{top:.45rem;right:.45rem;width:36px;height:36px}}
 .gate-contribution{margin-top:1rem;padding-top:1rem;border-top:1px solid #ecf0f1;text-align:left}
 .gate-contribution-heading{text-align:center;margin-bottom:.85rem}
 .gate-contribution-kicker{display:inline-flex;align-items:center;gap:.4rem;color:var(--moto);font-size:.7rem;font-weight:900;letter-spacing:.5px;text-transform:uppercase;margin-bottom:.35rem}
@@ -71,10 +128,14 @@ body{font-family:'Segoe UI',sans-serif;background:#f8f9fa;color:#333}
 .gate-contribution .price-main{font-size:1.45rem}
 .gate-contribution-thanks{margin:.7rem 0 0;color:#647078;font-size:.76rem;line-height:1.45;text-align:center}
 .gate-contribution-thanks i{color:var(--moto);margin-right:.2rem}
+.gate-navidad-banner{display:flex;align-items:center;justify-content:center;gap:.65rem;width:100%;margin:.8rem 0 1rem;padding:.85rem .75rem;border:2px solid #d7ae45;border-radius:14px;background:linear-gradient(115deg,#a71924 0%,#c62828 52%,#12633f 100%);color:#fff;box-shadow:0 8px 22px rgba(128,20,31,.2);text-align:center;line-height:1.1}
+.gate-navidad-banner strong{font-size:clamp(1.25rem,4.2vw,2rem);font-weight:1000;letter-spacing:.045em;text-shadow:0 2px 4px rgba(0,0,0,.28)}
+.gate-navidad-banner span{font-size:clamp(1.15rem,3vw,1.7rem);flex:0 0 auto}
+
 #preSection-about .about-grid{grid-template-columns:1fr}
 .register-modal{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:100000;display:none;align-items:center;justify-content:center;padding:1rem}
 .register-modal.visible{display:flex}
-.register-box{background:#fff;border-radius:18px;width:min(900px,96vw);height:min(900px,92vh);box-shadow:0 30px 80px rgba(0,0,0,.5);display:flex;flex-direction:column;overflow:hidden}
+.register-box{background:#fff;border-radius:18px;width:min(1240px,98vw);height:min(940px,94vh);height:min(940px,94dvh);max-height:94dvh;box-shadow:0 30px 80px rgba(0,0,0,.5);display:flex;flex-direction:column;overflow:hidden}
 .register-header{background:var(--moto);color:#fff;padding:.8rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:.75rem}
 .register-header h3{font-size:1rem;display:flex;align-items:center;gap:.45rem}
 .register-close{background:rgba(255,255,255,.16);color:#fff;border:none;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:1rem}
@@ -1718,6 +1779,41 @@ html.mm-public-profile-route body>:not(#mmPublicMotoProfile){display:none!import
     html .sponsor-marker-inner,html .incident-toast .it-icon{animation:none!important;transition:none!important;}
   }
 </style>
+
+<style id="mm-dev-visits-style">
+.mm-visits-modal{position:fixed;inset:0;z-index:15050;display:none;align-items:center;justify-content:center;padding:1rem;background:rgba(12,20,28,.76);overflow:auto}
+.mm-visits-modal.visible{display:flex}
+.mm-visits-box{width:min(900px,98vw);max-height:92vh;max-height:92dvh;overflow:auto;background:#fff;border-radius:16px;box-shadow:0 24px 75px rgba(0,0,0,.42);color:#263238}
+.mm-visits-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:1rem 1.1rem;background:linear-gradient(120deg,#44304e,#7d3c98);color:#fff}
+.mm-visits-head h3{margin:0;font-size:1.02rem;line-height:1.3}
+.mm-visits-close{width:36px;height:36px;flex:0 0 auto;border:0;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:1rem;cursor:pointer}
+.mm-visits-body{padding:1rem}
+.mm-visits-status{margin:0 0 .8rem;padding:.65rem .75rem;border-radius:9px;background:#f3f5f6;color:#52616b;font-size:.78rem;line-height:1.45}
+.mm-visits-status.global{background:#eaf7ef;color:#21643b;border:1px solid #b9e1c7}
+.mm-visits-status.local{background:#fff6e8;color:#805300;border:1px solid #f0d49d}
+.mm-visits-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem;margin-bottom:1rem}
+.mm-visits-stat{padding:.8rem;border:1px solid #e2e7ea;border-radius:11px;background:#fbfcfd;min-width:0}
+.mm-visits-stat span{display:block;color:#68777e;font-size:.7rem;line-height:1.3;font-weight:700}
+.mm-visits-stat strong{display:block;margin-top:.25rem;color:#2c3e50;font-size:1.45rem;line-height:1.2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.mm-visits-section{margin-top:1rem}
+.mm-visits-section h4{margin:0 0 .55rem;color:#2c3e50;font-size:.9rem}
+.mm-visits-table-wrap{overflow:auto;border:1px solid #e4e9ec;border-radius:10px}
+.mm-visits-table{width:100%;border-collapse:collapse;font-size:.76rem;min-width:480px}
+.mm-visits-table th,.mm-visits-table td{padding:.58rem .65rem;border-bottom:1px solid #edf0f2;text-align:left;vertical-align:top}
+.mm-visits-table th{background:#f6f8f9;color:#53616a;font-size:.68rem;text-transform:uppercase;letter-spacing:.04em}
+.mm-visits-table tr:last-child td{border-bottom:0}
+.mm-visits-empty{padding:1rem;color:#75828a;text-align:center;font-size:.8rem}
+.mm-visits-foot{margin:.8rem 0 0;color:#78848a;font-size:.7rem;line-height:1.45}
+.mm-visits-actions{display:flex;justify-content:flex-end;gap:.5rem;flex-wrap:wrap;margin-top:.9rem}
+.mm-visits-actions button{border:0;border-radius:8px;padding:.65rem .85rem;background:#7d3c98;color:#fff;font:inherit;font-size:.78rem;font-weight:800;cursor:pointer}
+.mm-visits-actions button.secondary{background:#e9edef;color:#42515a}
+@media(max-width:640px){.mm-visits-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.mm-visits-head{padding:.85rem}.mm-visits-body{padding:.75rem}.mm-visits-stat strong{font-size:1.25rem}}
+.geo-privacy-note{margin-top:.45rem;padding:.5rem .58rem;border:1px solid #d8e2e7;border-radius:8px;background:#f7fafb;color:#52616b;font-size:.66rem;line-height:1.42;max-width:100%;}
+.geo-privacy-note strong{color:#2c3e50}
+@media(max-width:600px){.geo-privacy-note{font-size:.64rem;padding:.45rem .52rem}}
+
+</style>
+
 </head>
 <body>
 
@@ -1798,11 +1894,15 @@ html.mm-public-profile-route body>:not(#mmPublicMotoProfile){display:none!import
 </div>
 </div>
 
-<div id="authGate" class="hidden">
+<div id="authGate" class="hidden" aria-hidden="true">
 <div class="gate-card gate-card-with-contribution">
+<button type="button" class="gate-close-btn" id="gateCloseBtn" aria-label="Cerrar inicio de sesión" title="Cerrar"><i class="fas fa-times" aria-hidden="true"></i></button>
 <div class="gate-logo"><i class="fas fa-motorcycle"></i></div>
 <h1>Mutual Motos</h1>
 <h2>Iniciar sesi&oacute;n</h2>
+<div class="gate-navidad-banner" role="note" aria-label="Oferta navideña">
+  <span aria-hidden="true">🎄</span><strong>OFERTA NAVIDEÑA</strong><span aria-hidden="true">🎁</span>
+</div>
 <p class="gate-intro">Ingres&aacute; tu correo electr&oacute;nico o nombre de usuario y la contrase&ntilde;a de tu cuenta para acceder al mapa de servicios, al chat y a la red de Motoamigos.</p>
 <label class="gate-login-field" for="gateEmailInput">Correo electr&oacute;nico o nombre de usuario</label>
 <input class="gate-login-input" type="text" id="gateEmailInput" placeholder="correo@ejemplo.com o tu usuario" autocomplete="username" maxlength="150">
@@ -1823,16 +1923,16 @@ html.mm-public-profile-route body>:not(#mmPublicMotoProfile){display:none!import
   </div>
   <div class="price-box">
     <h4><i class="fas fa-hand-holding-heart" aria-hidden="true"></i> Modalidades de contribución</h4>
-    <div class="price-main">$20.000 <small>/ mes</small></div>
+    <div class="price-main">$10.000 <small>/ mes</small></div>
     <div class="price-sub">Aporte mensual para colaborar con el sostenimiento de Mutual Moto y acompañar la continuidad de sus servicios.</div>
     <div class="price-annual">
-      <strong>$200.000 / año</strong>
+      <strong>$190.000 / año</strong>
       <span>Con el aporte anual tenés dos meses bonificados.</span>
       <div class="price-gift"><i class="fas fa-satellite-dish" aria-hidden="true"></i><span>Además, <strong>recibís un combo de alarma con rastreador GPS de regalo, con su instalación incluida.</strong></span></div>
     </div>
     <div class="price-quarterly">
       <span class="promo-label"><i class="fas fa-gift" aria-hidden="true"></i> Promoción especial</span>
-      <strong>5 meses de membresía · $100.000</strong>
+      <strong>5 meses de membresía · $90.000</strong>
       <span>Con esta promoción, también recibís un <strong>combo de alarma con rastreador GPS de regalo, con su instalación incluida.</strong></span>
     </div>
   </div>
@@ -1863,13 +1963,53 @@ html.mm-public-profile-route body>:not(#mmPublicMotoProfile){display:none!import
 <h3><i class="fas fa-user-plus"></i> Registro de Mutual Motos</h3>
 <button type="button" class="register-close" id="registerCloseBtn" aria-label="Cerrar registro"><i class="fas fa-times"></i></button>
 </div>
-<div class="form-context-note user-registration-intro">
-  <strong class="form-context-title">Información para Motoamigos</strong>
-  <p>Al completar el formulario y elegir una modalidad de contribución, pasás a formar parte de la comunidad de Motoamigos. Estos aportes ayudan a cubrir el mantenimiento y la operación de Mutual Moto para que la plataforma pueda seguir disponible. Una semana antes de la fecha de renovación recibirás un recordatorio. Si al llegar el vencimiento no se registra la renovación, el acceso a tu cuenta y a sus funciones para miembros quedará temporalmente pausado; tus puntos y Moto Coins se conservarán. Cuando el sistema lo solicite, podrás enviar el comprobante desde el buzón.</p>
-  <p>Los datos personales que se ingresan aquí se encuentran respaldados por la ley 28.255 y únicamente pueden ser utilizados por el usuario que llena el formulario. Los datos de salud ingresados por el usuario serán adjuntados a un código QR que sólo se puede mostrar a otro Motoamigo en caso de una emergencia de clase 'Riesgo de vida'.</p>
-  <p>Como agradecimiento por sumarte y colaborar con la comunidad, quienes realicen su primera contribución o elijan la modalidad anual podrán obtener una chapa colgante con el QR de sus datos y una remera personalizada. El diseño se coordina directamente con los desarrolladores.</p>
+<div class="register-content-layout">
+  <div class="register-form-column">
+    <div class="form-context-note user-registration-intro">
+      <strong class="form-context-title">Información para Motoamigos</strong>
+      <p>Al completar el formulario y elegir una modalidad de contribución, pasás a formar parte de la comunidad de Motoamigos. Estos aportes ayudan a cubrir el mantenimiento y la operación de Mutual Moto para que la plataforma pueda seguir disponible. Una semana antes de la fecha de renovación recibirás un recordatorio. Si al llegar el vencimiento no se registra la renovación, el acceso a tu cuenta y a sus funciones para miembros quedará temporalmente pausado; tus puntos y Moto Coins se conservarán. Cuando el sistema lo solicite, podrás enviar el comprobante desde el buzón.</p>
+      <p>Los datos personales que se ingresan aquí se encuentran respaldados por la ley 28.255 y únicamente pueden ser utilizados por el usuario que llena el formulario. Los datos de salud ingresados por el usuario serán adjuntados a un código QR que sólo se puede mostrar a otro Motoamigo en caso de una emergencia de clase 'Riesgo de vida'.</p>
+      <p>Como agradecimiento por sumarte y colaborar con la comunidad, quienes realicen su primera contribución o elijan la modalidad anual podrán obtener una chapa colgante con el QR de sus datos y una remera personalizada. El diseño se coordina directamente con los desarrolladores.</p>
+    </div>
+    <iframe class="register-iframe google-form-iframe" src="https://docs.google.com/forms/d/e/1FAIpQLSfKPVPXGwORQ5tUylZ1Re47im4DdiepitvaN_OjzkqPNvhtYA/viewform?embedded=true" width="640" height="2052" frameborder="0" marginheight="0" marginwidth="0" title="Formulario de inscripción para miembros Motoamigos" loading="lazy" scrolling="auto">Cargando…</iframe>
+  </div>
+  <aside class="register-promos-sidebar" aria-label="Promociones y beneficios para Motoamigos">
+    <div class="register-promo-banner"><span aria-hidden="true">🎄</span><strong>OFERTA NAVIDEÑA</strong><span aria-hidden="true">🎁</span></div>
+    <h4 class="register-promos-title"><i class="fas fa-gift" aria-hidden="true"></i> Elegí tu modalidad</h4>
+    <p class="register-promos-lead">Estas son las contribuciones disponibles para sumarte a Mutual Moto.</p>
+
+    <article class="register-promo-card register-promo-monthly">
+      <span class="register-promo-tag">Aporte mensual</span>
+      <strong class="register-promo-price">$10.000 <small>/ mes</small></strong>
+      <p>Colaborá mes a mes con el mantenimiento y el funcionamiento de la comunidad.</p>
+    </article>
+
+    <article class="register-promo-card register-promo-annual">
+      <span class="register-promo-tag">Más beneficios</span>
+      <strong class="register-promo-price">$190.000 <small>/ año</small></strong>
+      <p>Disfrutás de dos meses bonificados.</p>
+      <div class="register-promo-gift"><i class="fas fa-satellite-dish" aria-hidden="true"></i><span><strong>Combo de alarma con rastreador GPS</strong> de regalo, con instalación incluida.</span></div>
+    </article>
+
+    <article class="register-promo-card register-promo-five">
+      <span class="register-promo-tag"><i class="fas fa-star" aria-hidden="true"></i> Promoción especial</span>
+      <strong class="register-promo-price">$90.000 <small>/ 5 meses</small></strong>
+      <p>Una alternativa promocional para disfrutar cinco meses de membresía.</p>
+      <div class="register-promo-gift"><i class="fas fa-satellite-dish" aria-hidden="true"></i><span><strong>Combo de alarma con rastreador GPS</strong> de regalo, con instalación incluida.</span></div>
+    </article>
+
+    <div class="register-welcome-gift">
+      <h5><i class="fas fa-motorcycle" aria-hidden="true"></i> Regalos de bienvenida</h5>
+      <p>Quienes realicen su primera contribución o elijan la modalidad anual podrán obtener:</p>
+      <ul>
+        <li><i class="fas fa-qrcode" aria-hidden="true"></i> Chapa colgante personalizada con el QR de tus datos.</li>
+        <li><i class="fas fa-shirt" aria-hidden="true"></i> Remera personalizada.</li>
+      </ul>
+      <small>El diseño se coordina directamente con los desarrolladores.</small>
+    </div>
+    <p class="register-promos-footnote"><i class="fas fa-heart" aria-hidden="true"></i> Tu aporte ayuda a mantener Mutual Moto en funcionamiento y hacer crecer la comunidad.</p>
+  </aside>
 </div>
-<iframe class="register-iframe google-form-iframe" src="https://docs.google.com/forms/d/e/1FAIpQLSfKPVPXGwORQ5tUylZ1Re47im4DdiepitvaN_OjzkqPNvhtYA/viewform?embedded=true" width="640" height="2052" frameborder="0" marginheight="0" marginwidth="0" title="Formulario de inscripción para miembros Motoamigos" loading="lazy" scrolling="auto">Cargando…</iframe>
 </div>
 </div>
 
@@ -2051,7 +2191,6 @@ html.mm-public-profile-route body>:not(#mmPublicMotoProfile){display:none!import
 <option value="10">10 km</option>
 <option value="25">25 km</option>
 </select>
-<div class="geo-status" id="geoStatus">Solicitando ubicaci&oacute;n...</div>
 </div>
 <div class="sidebar-quick-actions">
 <button class="sidebar-action-btn" id="userLogHeaderBtn"><i class="fas fa-users"></i> Usuarios</button>
@@ -2061,6 +2200,7 @@ html.mm-public-profile-route body>:not(#mmPublicMotoProfile){display:none!import
 <button class="sidebar-action-btn dev-only" id="devClearIncidentsBtn" type="button"><i class="fas fa-broom"></i> Limpiar todas las incidencias</button>
 <button class="sidebar-action-btn dev-only" id="devManageUsersBtn" type="button"><i class="fas fa-user-slash"></i> Eliminar usuarios de prueba</button>
 <button class="sidebar-action-btn dev-only" id="devMessageOpenBtn" type="button" data-open-dev-message><i class="fas fa-bullhorn"></i> Mensaje del desarrollador</button>
+<button class="sidebar-action-btn dev-only" id="devVisitsBtn" type="button"><i class="fas fa-chart-line"></i> Estadísticas de visitas</button>
 </div>
 <h2><i class="fas fa-triangle-exclamation"></i> Siniestros en ruta</h2>
 <div class="incidents-panel">
@@ -3821,6 +3961,7 @@ const loadMoreBtn=document.getElementById('loadMoreBtn');
 const authHeaderBtn=document.getElementById('authHeaderBtn');
 const userLogHeaderBtn=document.getElementById('userLogHeaderBtn');
 const authGate=document.getElementById('authGate');
+const gateCloseBtn=document.getElementById('gateCloseBtn');
 const registerModal=document.getElementById('registerModal');
 const registerCloseBtn=document.getElementById('registerCloseBtn');
 const gateLoginBtn=document.getElementById('gateLoginBtn');
@@ -3889,6 +4030,7 @@ let currentSearch='';
 let userLocation=null;
 let userMarker=null;
 let userLocationRequestInFlight=false;
+let userLocationRequestPromise=null;
 let userLocationAutoCentered=false;
 let addingMode=false;
 let currentFiltered=[];
@@ -5902,6 +6044,7 @@ function goToUserLocation(){
   ensureUnlocked();
   if(isMobileDrawer())closeMobileMenu();
   if(userLocation){
+    try{if(typeof window.MM_captureVisitLocalityFromGps==='function')window.MM_captureVisitLocalityFromGps(userLocation)}catch(_){}
     map.setView([userLocation.lat,userLocation.lng],15,{animate:!MM_LOW_POWER_MODE});
     setTimeout(function(){if(!wazeReloadPending)recenterImmediate();},560);
     return;
@@ -5911,16 +6054,18 @@ function goToUserLocation(){
       alert(geoStatus.textContent||'No se pudo obtener tu ubicación. Revisá los permisos del navegador.');
       return;
     }
+    try{if(typeof window.MM_captureVisitLocalityFromGps==='function')window.MM_captureVisitLocalityFromGps(locationResult)}catch(_){}
     map.setView([locationResult.lat,locationResult.lng],15,{animate:!MM_LOW_POWER_MODE});
     setTimeout(function(){if(!wazeReloadPending)recenterImmediate();},560);
   });
 }
-function requestUserLocation(force){
+function requestUserLocation(force,options){
+  options=options||{};
   if(userLocation&&!force){
     try{createUserMarker()}catch(_){}
     return Promise.resolve(userLocation);
   }
-  if(userLocationRequestInFlight)return Promise.resolve(userLocation);
+  if(userLocationRequestInFlight)return userLocationRequestPromise||Promise.resolve(userLocation);
   if(!navigator.geolocation){
     geoStatus.textContent='Este navegador no ofrece geolocalización';
     distanceFilter.disabled=true;
@@ -5935,12 +6080,13 @@ function requestUserLocation(force){
   geoStatus.textContent='Solicitando ubicación actual…';
   distanceFilter.disabled=true;
 
-  return new Promise(function(resolve){
+  var requestPromise=new Promise(function(resolve){
     var finished=false;
     function finish(value){
       if(finished)return;
       finished=true;
       userLocationRequestInFlight=false;
+      userLocationRequestPromise=null;
       resolve(value||null);
     }
     function success(pos){
@@ -5957,7 +6103,7 @@ function requestUserLocation(force){
       distanceFilter.disabled=false;
       geoStatus.textContent=isInBounds(lat,lng)?'Ubicación actual detectada':'Ubicación detectada fuera del área habitual del mapa';
       renderPlaces();
-      if(mqttClient&&chatReady)announcePresence();
+      if(mqttClient&&chatReady&&!options.suppressPresence)announcePresence();
       // Al entrar por primera vez, centrar el mapa en la posición del usuario.
       // No se vuelve a mover el mapa si el usuario ya eligió otro punto.
       if(!userLocationAutoCentered&&!focusedPlaceId&&!focusedIncidentId&&isInBounds(lat,lng)){
@@ -5984,6 +6130,27 @@ function requestUserLocation(force){
       });
     },{enableHighAccuracy:true,timeout:12000,maximumAge:10000});
   });
+  userLocationRequestPromise=requestPromise;
+  return requestPromise;
+}
+// Al entrar al mapa se solicita ubicación mediante el permiso estándar del
+// navegador. La página sigue funcionando si el visitante lo rechaza.
+var mmMapEntryGeoRequested=false;
+function requestMapEntryLocation(){
+  if(mmMapEntryGeoRequested){
+    if(userLocation){try{if(typeof window.MM_captureVisitLocalityFromGps==='function')window.MM_captureVisitLocalityFromGps(userLocation)}catch(_){}}
+    return;
+  }
+  mmMapEntryGeoRequested=true;
+  var locationPromise=userLocation?Promise.resolve(userLocation):requestUserLocation(true,{suppressPresence:true});
+  locationPromise.then(function(loc){
+    if(!loc)return;
+    var safeLocation={lat:Number(loc.lat),lng:Number(loc.lng)};
+    try{
+      if(typeof window.MM_captureVisitLocalityFromGps==='function')window.MM_captureVisitLocalityFromGps(safeLocation);
+      else window.MM_pendingMapEntryGps=safeLocation;
+    }catch(_){}
+  }).catch(function(){});
 }
 let searchTimeout;
 function isMobileDrawer(){return window.matchMedia('(max-width:1024px) and (pointer:coarse)').matches||window.matchMedia('(max-width:600px)').matches}
@@ -8201,16 +8368,21 @@ function updateAuthUI(){
   mmSyncPublicHeaderVisibility();
 }
 function showGate(){
-  var mapPage=document.getElementById('mapPage');
-  var guest=!!(authState&&authState.isLoggedIn&&authState.user&&isGuestAccount(authState.user));
-  if(mapPage&&!mapPage.classList.contains('hidden')&&guest){
-    showLoginModal();
-    return;
-  }
+  /* El gate principal es global: debe mostrarse igual desde el mapa Demo,
+     la portada y cualquiera de las secciones informativas. */
+  try{if(loginModal&&loginModal.classList.contains('visible'))hideLoginModal()}catch(e){}
+  if(!authGate)return;
   authGate.classList.remove('hidden');
   authGate.classList.remove('fading');
+  authGate.style.removeProperty('display');
+  authGate.style.removeProperty('visibility');
+  authGate.style.removeProperty('pointer-events');
+  authGate.removeAttribute('aria-hidden');
+  setTimeout(function(){
+    var emailInput=document.getElementById('gateEmailInput');
+    try{if(emailInput)emailInput.focus({preventScroll:true})}catch(e){try{if(emailInput)emailInput.focus()}catch(_){}}
+  },80);
 }
-
 /* La navegación es una SPA: el mapa abre primero. El botón Inicio muestra
    las secciones informativas y Atrás restaura la vista anterior. */
 function mmWriteViewHistory(view,replace){
@@ -8385,18 +8557,22 @@ function showMapPage(){
     if(!mapPage||mapPage.classList.contains('hidden'))return;
     if(typeof MM_scheduleMapResize==='function')MM_scheduleMapResize();
   },80);
-  // La ubicación se solicita únicamente a una cuenta real, nunca al invitado.
+  // Al acceder al mapa se solicita el permiso estándar de ubicación.
+  // Ese permiso permite centrar el mapa y, en el mismo flujo, registrar sólo
+  // el barrio/localidad y las estadísticas técnicas de visita. No hay un
+  // consentimiento independiente para estadísticas.
   setTimeout(function(){
     if(!mapPage||mapPage.classList.contains('hidden'))return;
-    if(authState&&authState.isLoggedIn&&authState.user&&!isGuestAccount(authState.user)){
-      requestUserLocation(true);
-    }
+    requestMapEntryLocation();
   },260);
 }
 function hideGate(){
+  if(!authGate)return;
   authGate.classList.add('fading');
   setTimeout(function(){
     authGate.classList.add('hidden');
+    authGate.setAttribute('aria-hidden','true');
+    authGate.classList.remove('fading');
     try{map.invalidateSize()}catch(_){}
     if(pendingEnterMap){
       pendingEnterMap=false;
@@ -9127,7 +9303,7 @@ let pendingEnterMap=false;
 const enterMapBtn=document.getElementById('enterMapBtn');
 if(enterMapBtn)enterMapBtn.addEventListener('click',function(){
   pendingEnterMap=false;
-  showLoginModal();
+  showGate();
 });
 const demoMapBtn=document.getElementById('demoMapBtn');
 if(demoMapBtn)demoMapBtn.addEventListener('click',function(){
@@ -9194,9 +9370,10 @@ if(registerModal)registerModal.addEventListener('click',function(e){
   if(e.target===registerModal)hideRegisterModal();
 });
 gateLoginBtn.addEventListener('click',loginWithMutualMotos);
+if(gateCloseBtn)gateCloseBtn.addEventListener('click',hideGate);
 authHeaderBtn.addEventListener('click',function(){
-  if(authState.isLoggedIn)openProfileModal();
-  else showLoginModal();
+  if(authState.isLoggedIn&&authState.user&&!isGuestAccount(authState.user))openProfileModal();
+  else showGate();
 });
 profileCloseBtn.addEventListener('click',closeProfileModal);
 profileLogoutBtn.addEventListener('click',logout);
@@ -11313,7 +11490,6 @@ function loadMapDataInBackground(){
   renderAllChatLocations();
   renderAllUserMotos();
   renderAllIncidents();
-  requestUserLocation();
   loadFromSources();
   if(activeUserAlert)setTimeout(showAlertOverlay,600);
 }
@@ -12653,6 +12829,345 @@ const resolveParam=urlParams.get('resolve');
     }
   }
   load();
+})();
+</script>
+
+
+<script id="mm-dev-visit-analytics">
+(function MM_devVisitAnalytics(){
+  'use strict';
+  var STORAGE_KEY='mm_visit_analytics_local_v1';
+  var SESSION_KEY='mm_visit_session_v1';
+  var LAST_VIEW_KEY='mm_visit_last_view_v1';
+  var ENTRY_KEY='mm_visit_entry_logged_v1';
+  var MAX_LOCAL_EVENTS=1200;
+  var GPS_LOCALITY_SENT_KEY='mm_visit_gps_locality_sent_v4';
+  var pendingGpsPosition=null;
+  var locationGranted=false;
+  var pendingViewEvents=[];
+  var labels={
+    'map':'Mapa',
+    'section:about':'Sobre nosotros',
+    'section:guide':'Aprende sobre el mapa',
+    'section:contacts':'Contactos',
+    'kiosk':'Modo kiosk / comercio',
+    'purchase':'Proceso de compra',
+    'resolve':'Resolución de alerta',
+    'profile':'Perfil QR'
+  };
+  var modal=null;
+  var statusEl=null;
+  var contentEl=null;
+  var sessionId='';
+  var lastView='';
+  var started=false;
+
+  function randomId(prefix){
+    try{if(window.crypto&&typeof window.crypto.randomUUID==='function')return prefix+window.crypto.randomUUID().replace(/-/g,'')}catch(_){}
+    return prefix+Date.now().toString(36)+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2);
+  }
+  function safeSessionId(){
+    try{
+      sessionId=String(sessionStorage.getItem(SESSION_KEY)||'');
+      if(!/^[A-Za-z0-9_-]{12,80}$/.test(sessionId)){
+        sessionId=randomId('s');
+        sessionStorage.setItem(SESSION_KEY,sessionId);
+      }
+    }catch(_){sessionId=randomId('s')}
+    return sessionId;
+  }
+  function isDeveloperVisit(){
+    if(isDevPreviewUrl())return true;
+    try{if(typeof isDeveloperAccount==='function'&&isDeveloperAccount())return true}catch(_){}
+    try{
+      var user=typeof authState!=='undefined'&&authState&&authState.isLoggedIn?authState.user:null;
+      if(user&&!user.isGuest&&(user.isDeveloper===true||user.devAccess===true))return true;
+    }catch(_){}
+    return false;
+  }
+  // El permiso estándar de geolocalización del mapa es el único control:
+  // si el visitante autoriza la ubicación, se habilita también el registro
+  // estadístico de barrio/localidad. No existe un consentimiento separado.
+  function analyticsAllowed(){return locationGranted===true&&!isDeveloperVisit()}
+  function visitorTypeForEvent(){
+    try{
+      var user=typeof authState!=='undefined'&&authState&&authState.isLoggedIn?authState.user:null;
+      return user&&!user.isGuest?'registered':'unregistered';
+    }catch(_){return 'unregistered'}
+  }
+  function isDevPreviewUrl(){
+    try{return new URLSearchParams(window.location.search).get('dev')==='1'}catch(_){return false}
+  }
+  function currentView(){
+    try{
+      var params=new URLSearchParams(window.location.search);
+      if(params.has('mmperfil'))return 'profile';
+      if(params.get('kiosk')==='1')return 'kiosk';
+      if(params.has('purchase'))return 'purchase';
+      if(params.has('resolve'))return 'resolve';
+    }catch(_){}
+    var mapPage=document.getElementById('mapPage');
+    if(mapPage&&!mapPage.classList.contains('hidden'))return 'map';
+    var active=document.querySelector('.pre-map-section.active');
+    if(active&&active.id&&active.id.indexOf('preSection-')===0)return 'section:'+active.id.slice('preSection-'.length);
+    return null;
+  }
+  function deviceKind(){
+    try{return (typeof isMobileLayout==='function'&&isMobileLayout())?'mobile':'desktop'}catch(_){return (window.innerWidth||1000)<=760?'mobile':'desktop'}
+  }
+  function readLocal(){
+    try{
+      var value=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');
+      return Array.isArray(value)?value:[];
+    }catch(_){return []}
+  }
+  function writeLocal(events){
+    try{localStorage.setItem(STORAGE_KEY,JSON.stringify(events.slice(-MAX_LOCAL_EVENTS)))}catch(_){}
+  }
+  function cleanLocalityPart(value){
+    return String(value==null?'':value).replace(/[<>]/g,' ').replace(/[\u0000-\u001f]/g,' ').replace(/\s+/g,' ').trim().slice(0,72);
+  }
+  function sendApproxLocality(info){
+    if(!info||isDeveloperVisit()||!analyticsAllowed())return;
+    var locality=cleanLocalityPart(info.locality||info.city);
+    if(!locality)return;
+    try{
+      if(typeof mmSubmitAppsScriptForm!=='function'||typeof APPS_SCRIPT_URL==='undefined'||!APPS_SCRIPT_URL)return;
+      mmSubmitAppsScriptForm({action:'register_visit_location',data:{
+        sessionId:safeSessionId(),
+        locality:locality,
+        isDeveloper:false
+      },ts:Date.now()});
+    }catch(err){try{console.warn('No se pudo registrar el barrio/localidad:',err)}catch(_){}
+    }
+  }
+  function requestGpsLocality(position){
+    if(!position||isDeveloperVisit()||!analyticsAllowed())return;
+    var lat=Number(position.lat),lng=Number(position.lng);
+    if(!Number.isFinite(lat)||!Number.isFinite(lng)||lat < -90||lat > 90||lng < -180||lng > 180)return;
+    try{
+      if(sessionStorage.getItem(GPS_LOCALITY_SENT_KEY)==='1')return;
+      sessionStorage.setItem(GPS_LOCALITY_SENT_KEY,'1');
+    }catch(_){/* La solicitud se limita igualmente a un intento por carga. */}
+    // Sólo después de que el navegador concede el permiso de ubicación, se
+    // consulta al geocodificador. El backend Mutual Moto recibe sólo la etiqueta.
+    // BigDataCloud recibe coordenadas e IP de conexión para resolver la zona.
+    var endpoint='https://api.bigdatacloud.net/data/reverse-geocode-client?latitude='+encodeURIComponent(lat)+'&longitude='+encodeURIComponent(lng)+'&localityLanguage=es';
+    fetch(endpoint,{method:'GET',cache:'no-store',credentials:'omit'})
+      .then(function(response){if(!response.ok)throw new Error('Servicio de geocodificación no disponible');return response.json()})
+      .then(function(data){
+        if(isDeveloperVisit()||!analyticsAllowed()||!data)return;
+        var locality=cleanLocalityPart(data.locality)||cleanLocalityPart(data.city);
+        if(!locality)return;
+        sendApproxLocality({locality:locality});
+      })
+      .catch(function(){
+        try{sessionStorage.removeItem(GPS_LOCALITY_SENT_KEY)}catch(_){}
+        /* El mapa y el registro general siguen funcionando si falla el geocodificador. */
+      });
+  }
+  function persistAndSendEvent(event){
+    if(!event||isDeveloperVisit()||!analyticsAllowed())return;
+    var local=readLocal();
+    local.push(event);
+    writeLocal(local);
+    try{
+      if(typeof mmSubmitAppsScriptForm==='function'&&typeof APPS_SCRIPT_URL!=='undefined'&&APPS_SCRIPT_URL){
+        mmSubmitAppsScriptForm({action:'register_visit',data:event,ts:event.ts});
+      }
+    }catch(err){try{console.warn('No se pudo enviar el evento de visita:',err)}catch(_){}}
+  }
+  function flushPendingViewEvents(){
+    if(!analyticsAllowed()||isDeveloperVisit()||!pendingViewEvents.length)return;
+    var batch=pendingViewEvents.splice(0);
+    batch.forEach(persistAndSendEvent);
+  }
+  window.MM_captureVisitLocalityFromGps=function(position){
+    if(!position||isDeveloperVisit())return;
+    var lat=Number(position.lat),lng=Number(position.lng);
+    if(!Number.isFinite(lat)||!Number.isFinite(lng))return;
+    locationGranted=true;
+    pendingGpsPosition={lat:lat,lng:lng};
+    // Registrar visitas sólo después del mismo permiso concedido al mapa.
+    flushPendingViewEvents();
+    requestGpsLocality(pendingGpsPosition);
+  };
+  try{if(window.MM_pendingMapEntryGps){window.MM_captureVisitLocalityFromGps(window.MM_pendingMapEntryGps);delete window.MM_pendingMapEntryGps;}}catch(_){}
+
+  function recordView(view,source){
+    if(!view||isDeveloperVisit())return;
+    if(view===lastView)return;
+    lastView=view;
+    try{sessionStorage.setItem(LAST_VIEW_KEY,view)}catch(_){}
+    var isEntry=false;
+    try{isEntry=sessionStorage.getItem(ENTRY_KEY)!=='1';if(isEntry)sessionStorage.setItem(ENTRY_KEY,'1')}catch(_){isEntry=!started}
+    var event={
+      eventId:randomId('e'),
+      sessionId:safeSessionId(),
+      view:view,
+      entry:isEntry,
+      source:isEntry?'initial':(source||'navigation'),
+      device:deviceKind(),
+      visitorType:visitorTypeForEvent(),
+      isDeveloper:false,
+      ts:Date.now()
+    };
+    started=true;
+    // No se envía telemetría hasta que el usuario haya concedido la ubicación
+    // en el flujo normal del mapa. Si nunca la concede, el buffer se descarta.
+    if(!analyticsAllowed()){
+      pendingViewEvents.push(event);
+      if(pendingViewEvents.length>40)pendingViewEvents.shift();
+      return;
+    }
+    persistAndSendEvent(event);
+  }
+  function scheduleCurrentView(source,delay){
+    setTimeout(function(){
+      if(isDeveloperVisit())return;
+      recordView(currentView(),source||'navigation');
+    },typeof delay==='number'?delay:90);
+  }
+  function wrapNavigation(name){
+    try{
+      var original=window[name];
+      if(typeof original!=='function'||original.__mmVisitWrapped)return;
+      var wrapped=function(){
+        var result=original.apply(this,arguments);
+        scheduleCurrentView('navigation',80);
+        return result;
+      };
+      wrapped.__mmVisitWrapped=true;
+      window[name]=wrapped;
+    }catch(_){}
+  }
+  function localSummary(){
+    var events=readLocal();
+    var sessions={};var entries={};var registered={};var unregistered={};var unknown={};
+    events.forEach(function(ev){
+      if(ev&&ev.entry&&ev.sessionId){
+        sessions[ev.sessionId]=true;
+        entries[ev.view]=(entries[ev.view]||0)+1;
+        if(ev.visitorType==='registered')registered[ev.sessionId]=true;
+        else if(ev.visitorType==='unregistered')unregistered[ev.sessionId]=true;
+        else unknown[ev.sessionId]=true;
+      }
+    });
+    var recent=events.slice(-12).reverse().map(function(ev){return {
+      time:ev.ts,view:ev.view,entry:!!ev.entry,source:ev.source,device:ev.device,visitorType:ev.visitorType||'unknown'
+    }});
+    return {ok:true,totalSessions:Object.keys(sessions).length,registeredSessions:Object.keys(registered).length,unregisteredSessions:Object.keys(unregistered).length,unknownSessions:Object.keys(unknown).length,pageViews:events.length,entries:entries,recent:recent,zones:[],source:'local'};
+  }
+  function remoteSummary(){
+    return new Promise(function(resolve){
+      if(typeof APPS_SCRIPT_URL==='undefined'||!APPS_SCRIPT_URL){resolve(null);return}
+      var callback='mmVisitSummary_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2);
+      var script=document.createElement('script');var done=false;var timer=null;
+      function finish(value){if(done)return;done=true;if(timer)clearTimeout(timer);try{delete window[callback]}catch(_){window[callback]=undefined}try{script.remove()}catch(_){}resolve(value||null)}
+      window[callback]=function(value){finish(value)};
+      script.async=true;script.onerror=function(){finish(null)};
+      script.src=APPS_SCRIPT_URL+(APPS_SCRIPT_URL.indexOf('?')>=0?'&':'?')+'action=visits_summary&callback='+encodeURIComponent(callback)+'&_='+Date.now();
+      timer=setTimeout(function(){finish(null)},6500);
+      (document.head||document.body).appendChild(script);
+    });
+  }
+  function labelFor(view){return labels[view]||'Otra sección'}
+  function fmtTime(value){
+    var d=value instanceof Date?value:new Date(Number(value)||value);
+    if(isNaN(d.getTime()))return '—';
+    try{return d.toLocaleString('es-AR',{dateStyle:'short',timeStyle:'short'})}catch(_){return d.toLocaleString()}
+  }
+  function escapeText(value){
+    return String(value==null?'':value).replace(/[&<>"']/g,function(ch){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]})
+  }
+  function buildTable(headers,rows){
+    if(!rows.length)return '<div class="mm-visits-empty">Todavía no hay registros disponibles.</div>';
+    return '<div class="mm-visits-table-wrap"><table class="mm-visits-table"><thead><tr>'+headers.map(function(h){return '<th>'+escapeText(h)+'</th>'}).join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>';
+  }
+  function renderSummary(summary,global){
+    if(!contentEl)return;
+    var entries=summary&&summary.entries&&typeof summary.entries==='object'?summary.entries:{};
+    var total=Number(summary&&summary.totalSessions)||0;
+    var pages=Number(summary&&summary.pageViews)||0;
+    var registeredSessions=Number(summary&&summary.registeredSessions)||0;
+    var unregisteredSessions=Number(summary&&summary.unregisteredSessions)||0;
+    var unknownSessions=Number(summary&&summary.unknownSessions)||0;
+    var mapEntries=Number(entries.map)||0;
+    var sections=Number(entries['section:about']||0)+Number(entries['section:guide']||0)+Number(entries['section:contacts']||0);
+    var entryRows=Object.keys(labels).map(function(key){return {key:key,count:Number(entries[key])||0}}).filter(function(item){return item.count>0});
+    var recent=Array.isArray(summary&&summary.recent)?summary.recent:[];
+    var zones=Array.isArray(summary&&summary.zones)?summary.zones.filter(function(item){return Number(item&&item.sessions)>0}):[];
+    var entryTable=buildTable(['Punto de entrada','Sesiones'],entryRows.map(function(item){return '<tr><td>'+escapeText(labelFor(item.key))+'</td><td>'+item.count.toLocaleString('es-AR')+'</td></tr>'}));
+    var recentRows=recent.slice(0,12).map(function(item){
+      var visitorLabel=item.visitorType==='registered'?'Cuenta con sesión':(item.visitorType==='unregistered'?'Sin sesión / invitado':'Histórico sin clasificar');
+      return '<tr><td>'+escapeText(fmtTime(item.time||item.ts))+'</td><td>'+escapeText(labelFor(item.view))+'</td><td>'+escapeText(item.entry?'Entrada':'Navegación')+'</td><td>'+escapeText(visitorLabel)+'</td><td>'+escapeText(item.device||'—')+'</td></tr>';
+    });
+    var recentTable=buildTable(['Fecha y hora','Sección','Tipo','Tipo de visitante','Dispositivo'],recentRows);
+    var zoneCountLabel=function(value){var count=Number(value)||0;return count.toLocaleString('es-AR')};
+    var zoneRows=zones.map(function(item){var label=String(item.label||'Barrio/localidad');return '<tr><td>'+escapeText(label)+'</td><td>'+zoneCountLabel(item.registeredSessions)+'</td><td>'+zoneCountLabel(item.unregisteredSessions)+'</td><td>'+Number(item.sessions||0).toLocaleString('es-AR')+'</td></tr>'});
+    var zoneTable=zoneRows.length?buildTable(['Barrio / localidad','Con sesión','Sin sesión / invitado','Total'],zoneRows):'<div class="mm-visits-empty">Todavía no hay visitas geolocalizadas registradas.</div>';
+    contentEl.innerHTML=
+      '<div class="mm-visits-stats">'+
+      '<div class="mm-visits-stat"><span>Sesiones registradas</span><strong>'+total.toLocaleString('es-AR')+'</strong></div>'+
+      '<div class="mm-visits-stat"><span>Vistas de sección</span><strong>'+pages.toLocaleString('es-AR')+'</strong></div>'+
+      '<div class="mm-visits-stat"><span>Entradas al mapa</span><strong>'+mapEntries.toLocaleString('es-AR')+'</strong></div>'+
+      '<div class="mm-visits-stat"><span>Entradas a secciones</span><strong>'+sections.toLocaleString('es-AR')+'</strong></div>'+      '<div class="mm-visits-stat"><span>Cuenta con sesión iniciada</span><strong>'+registeredSessions.toLocaleString('es-AR')+'</strong></div>'+      '<div class="mm-visits-stat"><span>Sin sesión / invitados</span><strong>'+unregisteredSessions.toLocaleString('es-AR')+'</strong></div>'+      '<div class="mm-visits-stat"><span>Registros históricos sin clasificar</span><strong>'+unknownSessions.toLocaleString('es-AR')+'</strong></div></div>'+      '<div class="mm-visits-section"><h4>Puntos de entrada al sitio</h4>'+entryTable+'</div>'+
+      '<div class="mm-visits-section"><h4>Distribución por barrio / localidad (GPS autorizado)</h4>'+zoneTable+'</div>'+
+      '<div class="mm-visits-section"><h4>Actividad reciente</h4>'+recentTable+'</div>'+
+      '<p class="mm-visits-foot">El registro de visitas y barrio/localidad sólo se activa cuando el visitante concede el permiso de ubicación solicitado por el mapa; no existe un aviso ni una aceptación independiente de estadísticas. La categoría describe el estado del navegador al ingresar: cuenta con sesión iniciada o visitante sin sesión (incluye invitados y miembros que no iniciaron sesión); no verifica si una persona sin sesión posee una cuenta. Tras conceder el permiso, el navegador envía las coordenadas a BigDataCloud para resolver el barrio/localidad; ese proveedor recibe también la IP de conexión. Mutual Moto no almacena coordenadas ni IP: guarda el nombre de la localidad y estadísticas técnicas de visita (identificador aleatorio de sesión, hora, sección, dispositivo y tipo de acceso). Las sesiones de desarrollador y las URL de vista previa ?dev=1 se excluyen. Se muestran todas las localidades con al menos una sesión registrada, sin umbral mínimo.</p>';
+    if(statusEl){
+      statusEl.className='mm-visits-status '+(global?'global':'local');
+      statusEl.textContent=global?'Estadísticas globales sincronizadas con Google Sheets.':'Mostrando registros de este navegador. Para reunir visitas de todos los dispositivos, integrá el complemento de Apps Script y desplegá una nueva versión.';
+    }
+  }
+  function isDevAuthorized(){
+    try{return !!(typeof isDeveloperAccount==='function'&&isDeveloperAccount()&&DEV_MODE===true)}catch(_){return false}
+  }
+  function makeModal(){
+    if(modal)return modal;
+    var root=document.createElement('div');root.id='mmDevVisitsModal';root.className='mm-visits-modal';root.setAttribute('aria-hidden','true');
+    root.innerHTML='<div class="mm-visits-box" role="dialog" aria-modal="true" aria-labelledby="mmVisitsTitle">'+
+      '<div class="mm-visits-head"><h3 id="mmVisitsTitle"><i class="fas fa-chart-line"></i> Estadísticas de visitas</h3><button type="button" class="mm-visits-close" id="mmVisitsClose" aria-label="Cerrar"><i class="fas fa-times"></i></button></div>'+
+      '<div class="mm-visits-body"><div class="mm-visits-status local" id="mmVisitsStatus" role="status">Cargando estadísticas…</div><div id="mmVisitsContent"></div><div class="mm-visits-actions"><button type="button" class="secondary" id="mmVisitsRefresh">Actualizar</button><button type="button" id="mmVisitsClose2">Cerrar</button></div></div></div>';
+    document.body.appendChild(root);modal=root;statusEl=root.querySelector('#mmVisitsStatus');contentEl=root.querySelector('#mmVisitsContent');
+    function close(){root.classList.remove('visible');root.setAttribute('aria-hidden','true')}
+    root.querySelector('#mmVisitsClose').addEventListener('click',close);
+    root.querySelector('#mmVisitsClose2').addEventListener('click',close);
+    root.querySelector('#mmVisitsRefresh').addEventListener('click',loadSummary);
+    root.addEventListener('click',function(e){if(e.target===root)close()});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&root.classList.contains('visible'))close()});
+    return root;
+  }
+  async function loadSummary(){
+    if(!isDevAuthorized())return;
+    if(statusEl)statusEl.textContent='Actualizando estadísticas…';
+    var remote=await remoteSummary();
+    if(remote&&remote.ok===true&&remote.totalSessions!==undefined){renderSummary(remote,true);return}
+    renderSummary(localSummary(),false);
+  }
+  function openModal(){
+    if(!isDevAuthorized()){alert('Esta herramienta requiere una sesión desarrollador habilitada.');return}
+    var root=makeModal();root.classList.add('visible');root.setAttribute('aria-hidden','false');loadSummary();
+  }
+
+  // Engancha los cambios de pantalla antes de que se complete el arranque.
+  wrapNavigation('showMapPage');
+  wrapNavigation('showPreSection');
+
+  // Se prepara el registro al iniciar, pero los eventos quedan sólo en memoria
+  // hasta que el visitante concede el permiso de ubicación al entrar al mapa.
+  function startAfterBoot(){
+    setTimeout(function(){
+      if(isDeveloperVisit())return;
+      recordView(currentView(),'initial');
+    },1100);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',startAfterBoot,{once:true});
+  else startAfterBoot();
+
+  var button=document.getElementById('devVisitsBtn');
+  if(button)button.addEventListener('click',openModal);
+  window.MM_openVisitAnalytics=openModal;
 })();
 </script>
 
